@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LeoSant Assessoria Contábil – Calculadora</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* HEADER */
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #1a3c5e, #2e6da4);
+      color: white;
+      padding: 24px 20px 16px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    header p.subtitle {
+      font-size: 0.95rem;
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    header a.instagram {
+      display: inline-block;
+      margin-top: 10px;
+      color: #f0f4f8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      transition: background 0.2s;
+    }
+
+    header a.instagram:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    header a.instagram span {
+      margin-right: 5px;
+    }
+
+    /* MAIN CARD */
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      padding: 32px 28px;
+      max-width: 520px;
+      width: 95%;
+      margin: 32px auto;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: #1a3c5e;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* FORM */
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 5px;
+      margin-top: 16px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #c9d6e3;
+      border-radius: 8px;
+      font-size: 0.97rem;
+      color: #222;
+      background: #f7fafd;
+      transition: border 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #2e6da4;
+      background: #fff;
+    }
+
+    .btn-calc {
+      margin-top: 24px;
+      width: 100%;
+      background: linear-gradient(135deg, #1a3c5e, #2e6da4);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-calc:hover { opacity: 0.88; }
+
+    /* RESULTADO */
+    #resultado {
+      display: none;
+      margin-top: 28px;
+      border-top: 2px solid #e8eef5;
+      padding-top: 22px;
+    }
+
+    #resultado h3 {
+      color: #1a3c5e;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .res-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #f0f4f8;
+      font-size: 0.95rem;
+    }
+
+    .res-row span:first-child { color: #555; }
+    .res-row span:last-child  { font-weight: 700; color: #1a3c5e; }
+
+    .res-total {
+      background: #1a3c5e;
+      color: white !important;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .res-total span { color: white !important; }
+
+    .aviso {
+      font-size: 0.8rem;
+      color: #888;
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* LEAD FORM */
+    #leadForm {
+      display: none;
+      margin-top: 24px;
+      background: #f0f6ff;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    #leadForm h4 {
+      color: #1a3c5e;
+      margin-bottom: 14px;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .btn-whatsapp {
+      margin-top: 16px;
+      width: 100%;
+      background: #25d366;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-whatsapp:hover { opacity: 0.88; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>🧾 LeoSant Assessoria Contábil</h1>
+  <p class="subtitle">Calculadora de Enquadramento Tributário</p>
+  <a class="instagram" href="https://instagram.com/leosantcontabilidade" target="_blank">
+    <span>📸</span>@leosantcontabilidade
+  </a>
+</header>
+
+<!-- CARD PRINCIPAL -->
+<div class="card">
+  <h2>Simule o melhor regime para sua empresa</h2>
+
+  <label for="faturamento">Faturamento Anual Estimado (R$)</label>
+  <input type="number" id="faturamento" placeholder="Ex: 360000" min="0" />
+
+  <label for="atividade">Ramo de Atividade</label>
+  <select id="atividade">
+    <option value="">Selecione...</option>
+    <option value="comercio">Comércio</option>
+    <option value="industria">Indústria</option>
+    <option value="servicos">Serviços</option>
+    <option value="misto">Comércio + Serviços</option>
+  </select>
+
+  <label for="funcionarios">Número de Funcionários</label>
+  <input type="number" id="funcionarios" placeholder="Ex: 3" min="0" />
+
+  <label for="pro_labore">Pró-labore Mensal dos Sócios (R$)</label>
+  <input type="number" id="pro_labore" placeholder="Ex: 3000" min="0" />
+
+  <button class="btn-calc" onclick="calcular()">📊 Calcular Melhor Regime</button>
+
+  <!-- RESULTADO -->
+  <div id="resultado">
+    <h3>📋 Resultado da Simulação</h3>
+
+    <div class="res-row">
+      <span>Faturamento Anual</span>
+      <span id="r_fat">—</span>
+    </div>
+    <div class="res-row">
+      <span>Regime Recomendado</span>
+      <span id="r_regime">—</span>
+    </div>
+    <div class="res-row">
+      <span>Alíquota Estimada</span>
+      <span id="r_aliquota">—</span>
+    </div>
+    <div class="res-row">
+      <span>Imposto Mensal Estimado</span>
+      <span id="r_imposto_mensal">—</span>
+    </div>
+    <div class="res-total">
+      <span>💰 Imposto Anual Estimado</span>
+      <span id="r_imposto_anual">—</span>
+    </div>
+
+    <p class="aviso">⚠️ Simulação estimada. Para um planejamento preciso, consulte um contador.</p>
+
+    <!-- LEAD FORM -->
+    <div id="leadForm">
+      <h4>📩 Quer uma análise personalizada gratuita?<br/>Deixe seus dados!</h4>
+
+      <label for="lead_nome">Seu Nome</label>
+      <input type="text" id="lead_nome" placeholder="Nome completo" />
+
+      <label for="lead_telefone">WhatsApp</label>
+      <input type="tel" id="lead_telefone" placeholder="(XX) XXXXX-XXXX" />
+
+      <label for="lead_email">E-mail (opcional)</label>
+      <input type="email" id="lead_email" placeholder="seu@email.com" />
+
+      <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+        📲 Falar com Contador no WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 LeoSant Assessoria Contábil · @leosantcontabilidade
+</footer>
+
+<script>
+  function formatBRL(valor) {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function calcular() {
+    const fat       = parseFloat(document.getElementById('faturamento').value) || 0;
+    const atividade = document.getElementById('atividade').value;
+    const funcs     = parseInt(document.getElementById('funcionarios').value) || 0;
+    const prolabore = parseFloat(document.getElementById('pro_labore').value) || 0;
+
+    if (!fat || !atividade) {
+      alert('Por favor, preencha o faturamento e o ramo de atividade.');
+      return;
+    }
+
+    let regime = '';
+    let aliquota = 0;
+
+    // Lógica de enquadramento simplificada
+    if (fat <= 81000) {
+      regime = 'MEI';
+      aliquota = atividade === 'servicos' ? 0.05 : 0.01;
+    } else if (fat <= 4800000) {
+      regime = 'Simples Nacional';
+      if (atividade === 'comercio')        aliquota = 0.06;
+      else if (atividade === 'industria')  aliquota = 0.075;
+      else if (atividade === 'servicos')   aliquota = 0.155;
+      else                                 aliquota = 0.10;
+    } else {
+      // Lucro Presumido ou Real
+      if (fat <= 78000000) {
+        regime = 'Lucro Presumido';
+        if (atividade === 'servicos')      aliquota = 0.138;
+        else if (atividade === 'comercio') aliquota = 0.068;
+        else if (atividade === 'industria')aliquota = 0.08;
+        else                               aliquota = 0.10;
+      } else {
+        regime = 'Lucro Real';
+        aliquota = 0.34;
+      }
+    }
+
+    const impostoAnual   = fat * aliquota;
+    const impostoMensal  = impostoAnual / 12;
+
+    document.getElementById('r_fat').textContent           = formatBRL(fat);
+    document.getElementById('r_regime').textContent        = regime;
+    document.getElementById('r_aliquota').textContent      = (aliquota * 100).toFixed(2).replace('.', ',') + '%';
+    document.getElementById('r_imposto_mensal').textContent = formatBRL(impostoMensal);
+    document.getElementById('r_imposto_anual').textContent  = formatBRL(impostoAnual);
+
+    document.getElementById('resultado').style.display = 'block';
+    document.getElementById('leadForm').style.display  = 'block';
+
+    document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function enviarWhatsApp() {
+    const nome      = document.getElementById('lead_nome').value.trim();
+    const telefone  = document.getElementById('lead_telefone').value.trim();
+    const email     = document.getElementById('lead_email').value.trim();
+    const regime    = document.getElementById('r_regime').textContent;
+    const fat       = document.getElementById('r_fat').textContent;
+    const imposto   = document.getElementById('r_imposto_anual').textContent;
+
+    if (!nome || !telefone) {
+      alert('Por favor, preencha seu nome e WhatsApp.');
+      return;
+    }
+
+    const msg = `Olá! Vim pelo site da *LeoSant Assessoria Contábil* e fiz a simulação:\n\n` +
+                `👤 Nome: ${nome}\n` +
+                `📱 WhatsApp: ${telefone}\n` +
+                `📧 E-mail: ${email || 'Não informado'}\n\n` +
+                `📊 *Resultado da Simulação:*\n` +
+                `💰 Faturamento: ${fat}\n` +
+                `🏷️ Regime Recomendado: ${regime}\n` +
+                `🧾 Imposto Anual Estimado: ${imposto}\n\n` +
+                `Gostaria de uma análise personalizada gratuita!`;
+
+    // Substitua pelo número real do WhatsApp da LeoSant (somente números, com DDI)
+    const numero = '5573988365151';
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
